@@ -1,5 +1,6 @@
-﻿// Po uzoru na vezbe 3
+﻿// Po uzoru na vezbe 3 i vezbe 6 (CRUDExample, VehiclesDAO.cs)
 using BookFair.Core.Models;
+using BookFair.Core.Observer;
 using BookFair.Core.Storage;
 
 namespace BookFair.Core.DAO;
@@ -8,6 +9,8 @@ public class PosetilacDAO
 {
     private readonly List<Posetilac> _posetioci;
     private readonly Storage<Posetilac> _storage;
+
+    public Subject PosetilacSubject { get; } = new Subject();
 
     public PosetilacDAO()
     {
@@ -50,6 +53,7 @@ public class PosetilacDAO
         posetilac.Id = GenerateId();
         _posetioci.Add(posetilac);
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return posetilac;
     }
 
@@ -72,6 +76,7 @@ public class PosetilacDAO
         oldPosetilac.AverageRating = posetilac.AverageRating;
 
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return oldPosetilac;
     }
 
@@ -85,6 +90,7 @@ public class PosetilacDAO
 
         _posetioci.Remove(posetilac);
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return posetilac;
     }
 }

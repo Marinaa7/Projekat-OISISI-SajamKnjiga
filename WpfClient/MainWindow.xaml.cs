@@ -13,9 +13,11 @@ public partial class MainWindow : Window
     private const double ScreenShare = 0.75;
     private const string ClockFormat = "HH:mm dd.MM.yyyy.";
 
+    private readonly IzdavacController _izdavacController;
     private readonly DispatcherTimer _clockTimer;
 
-    public MainWindow(PosetilacController posetilacController, AutorController autorController, KnjigaController knjigaController)
+    public MainWindow(PosetilacController posetilacController, AutorController autorController, KnjigaController knjigaController,
+                      IzdavacController izdavacController)
     {
         InitializeComponent();
         Width = SystemParameters.PrimaryScreenWidth * ScreenShare;
@@ -24,6 +26,7 @@ public partial class MainWindow : Window
         PosetiociTab.Content = new PosetiociView(posetilacController);
         AutoriTab.Content = new AutoriView(autorController);
         KnjigeTab.Content = new KnjigeView(knjigaController);
+        _izdavacController = izdavacController;
 
         _clockTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _clockTimer.Tick += ClockTimer_Tick;
@@ -71,6 +74,13 @@ public partial class MainWindow : Window
         MainTabs.SelectedItem = AutoriTab;
     }
 
+    private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
+    {
+        IzdavaciWindow izdavaciWindow = new IzdavaciWindow(_izdavacController);
+        izdavaciWindow.Owner = this;
+        izdavaciWindow.ShowDialog();
+    }
+
     private void Close_Click(object sender, RoutedEventArgs e)
     {
         Close();
@@ -105,6 +115,9 @@ public partial class MainWindow : Window
                 break;
             case Key.D3:
                 OpenAutori_Click(sender, e);
+                break;
+            case Key.D4:
+                OpenIzdavaci_Click(sender, e);
                 break;
             case Key.Q:
                 Close_Click(sender, e);

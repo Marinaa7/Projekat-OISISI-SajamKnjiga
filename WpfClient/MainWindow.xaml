@@ -37,6 +37,11 @@
                             <TextBlock Style="{StaticResource IconText}" Text="&#xE77B;"/>
                         </MenuItem.Icon>
                     </MenuItem>
+                    <MenuItem Header="Izdavači" InputGestureText="Ctrl+4" Click="OpenIzdavaci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource IconText}" Text="&#xE821;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </MenuItem>
                 <Separator/>
                 <MenuItem Header="Close" InputGestureText="Ctrl+Q" Click="Close_Click">

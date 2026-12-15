@@ -2,7 +2,6 @@
 using System.Windows.Threading;
 using BookFair.Core.Controllers;
 using BookFair.Core.DAO;
-using WpfClient;
 
 namespace BookFair.WpfClient;
 

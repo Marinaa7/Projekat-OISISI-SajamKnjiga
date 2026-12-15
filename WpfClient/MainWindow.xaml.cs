@@ -1,6 +1,7 @@
 ﻿// Po uzoru na vezbe 4 (WPFUvod, MainWindow.xaml.cs)
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Threading;
 using BookFair.Core.Controllers;
 using BookFair.WpfClient.Views;
@@ -47,6 +48,72 @@ public partial class MainWindow : Window
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
         ActiveView?.DeleteSelected();
+    }
+
+    private void Save_Click(object sender, RoutedEventArgs e)
+    {
+        MessageBox.Show("Sve izmjene se čuvaju u folderu Data odmah po potvrdi, pa je trenutno stanje aplikacije sačuvano.",
+                        App.AppName, MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void OpenPosetioci_Click(object sender, RoutedEventArgs e)
+    {
+        MainTabs.SelectedItem = PosetiociTab;
+    }
+
+    private void OpenKnjige_Click(object sender, RoutedEventArgs e)
+    {
+        MainTabs.SelectedItem = KnjigeTab;
+    }
+
+    private void OpenAutori_Click(object sender, RoutedEventArgs e)
+    {
+        MainTabs.SelectedItem = AutoriTab;
+    }
+
+    private void Close_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private void Window_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers != ModifierKeys.Control)
+        {
+            return;
+        }
+
+        switch (e.Key)
+        {
+            case Key.N:
+                Add_Click(sender, e);
+                break;
+            case Key.E:
+                Edit_Click(sender, e);
+                break;
+            case Key.D:
+                Delete_Click(sender, e);
+                break;
+            case Key.S:
+                Save_Click(sender, e);
+                break;
+            case Key.D1:
+                OpenPosetioci_Click(sender, e);
+                break;
+            case Key.D2:
+                OpenKnjige_Click(sender, e);
+                break;
+            case Key.D3:
+                OpenAutori_Click(sender, e);
+                break;
+            case Key.Q:
+                Close_Click(sender, e);
+                break;
+            default:
+                return;
+        }
+
+        e.Handled = true;
     }
 
     private void MainTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)

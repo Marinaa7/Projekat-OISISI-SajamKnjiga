@@ -17,12 +17,17 @@ public partial class App : Application
         MainWindow mainWindow;
         try
         {
+            PosetilacDAO posetilacDao = new PosetilacDAO();
+            AdresaDAO adresaDao = new AdresaDAO();
             AutorDAO autorDao = new AutorDAO();
             KnjigaDAO knjigaDao = new KnjigaDAO();
+            IzdavacDAO izdavacDao = new IzdavacDAO();
 
             mainWindow = new MainWindow(
+                new PosetilacController(posetilacDao, adresaDao),
                 new AutorController(autorDao),
-                new KnjigaController(knjigaDao));
+                new KnjigaController(knjigaDao),
+                new IzdavacController(izdavacDao, autorDao));
         }
         catch (Exception ex)
         {

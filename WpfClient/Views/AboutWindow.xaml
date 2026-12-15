@@ -1,0 +1,31 @@
+﻿<Window x:Class="BookFair.WpfClient.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About"
+        Width="460"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20">
+        <TextBlock Text="Sajam knjiga" FontSize="20" FontWeight="Bold"/>
+        <TextBlock Text="Verzija 1.0" Margin="0,2,0,12"/>
+        <TextBlock TextWrapping="Wrap"
+                   Text="Desktop aplikacija za referenta uprave sajma knjiga. Omogućava vođenje evidencije o posjetiocima, autorima, knjigama, izdavačima i kupovinama, uz trajno čuvanje podataka u fajlovima."/>
+
+        <Separator Margin="0,15"/>
+
+        <TextBlock Text="Autori aplikacije" FontWeight="Bold" Margin="0,0,0,8"/>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                   Text="Marina Sekulic – studentkinja Fakulteta tehničkih nauka u Novom Sadu. Na projektu je radila dio za posjetioce, kupovine i izdavače, meni i statusnu traku."/>
+        <TextBlock TextWrapping="Wrap"
+                   Text="Maja Marinković – studentkinja Fakulteta tehničkih nauka u Novom Sadu. Na projektu je radila dio za autore, knjige i adrese, glavni prozor i traku sa alatkama."/>
+
+        <Button Content="Zatvori"
+                Width="90"
+                Margin="0,20,0,0"
+                HorizontalAlignment="Right"
+                IsDefault="True"
+                IsCancel="True"
+                Click="Close_Click"/>
+    </StackPanel>
+</Window>

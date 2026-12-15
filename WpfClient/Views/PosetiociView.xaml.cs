@@ -1,0 +1,48 @@
+﻿// Po uzoru na vezbe 7 (MVCExample, MainWindow.xaml.cs)
+using System.Collections.ObjectModel;
+using System.Windows.Controls;
+using BookFair.Core.Controllers;
+using BookFair.Core.Models;
+using BookFair.Core.Observer;
+using BookFair.WpfClient.DTO;
+
+namespace BookFair.WpfClient.Views;
+
+public partial class PosetiociView : UserControl, IObserver, IEntityView
+{
+    private readonly PosetilacController _posetilacController;
+
+    public ObservableCollection<PosetilacDTO> Posetioci { get; } = new ObservableCollection<PosetilacDTO>();
+
+    public PosetilacDTO? SelectedPosetilac { get; set; }
+
+    public PosetiociView(PosetilacController posetilacController)
+    {
+        InitializeComponent();
+        DataContext = this;
+        _posetilacController = posetilacController;
+        _posetilacController.Subscribe(this);
+        Update();
+    }
+
+    public void Update()
+    {
+        Posetioci.Clear();
+        foreach (Posetilac posetilac in _posetilacController.GetAll())
+        {
+            Posetioci.Add(new PosetilacDTO(posetilac, _posetilacController.GetAddress(posetilac.AddressId)));
+        }
+    }
+
+    public void ShowAddDialog()
+    {
+    }
+
+    public void ShowEditDialog()
+    {
+    }
+
+    public void DeleteSelected()
+    {
+    }
+}

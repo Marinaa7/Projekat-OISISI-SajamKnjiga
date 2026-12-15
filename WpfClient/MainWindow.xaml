@@ -3,8 +3,74 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Sajam knjiga"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        KeyDown="Window_KeyDown">
     <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem Header="New" InputGestureText="Ctrl+N" Click="Add_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource IconText}" Text="&#xE710;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Save" InputGestureText="Ctrl+S" Click="Save_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource IconText}" Text="&#xE74E;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Open">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource IconText}" Text="&#xE8E5;"/>
+                    </MenuItem.Icon>
+                    <MenuItem Header="Posjetioci" InputGestureText="Ctrl+1" Click="OpenPosetioci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource IconText}" Text="&#xE716;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Knjige" InputGestureText="Ctrl+2" Click="OpenKnjige_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource IconText}" Text="&#xE8F1;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Autori" InputGestureText="Ctrl+3" Click="OpenAutori_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource IconText}" Text="&#xE77B;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Izdavači" InputGestureText="Ctrl+4" Click="OpenIzdavaci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource IconText}" Text="&#xE821;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="Close" InputGestureText="Ctrl+Q" Click="Close_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource IconText}" Text="&#xE711;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Edit">
+                <MenuItem Header="Edit" InputGestureText="Ctrl+E" Click="Edit_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource IconText}" Text="&#xE70F;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Delete" InputGestureText="Ctrl+D" Click="Delete_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource IconText}" Text="&#xE74D;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="About" InputGestureText="F1" Click="About_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource IconText}" Text="&#xE946;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+        </Menu>
+
         <DockPanel DockPanel.Dock="Top">
             <ToolBar DockPanel.Dock="Right" ToolBarTray.IsLocked="True">
                 <TextBox x:Name="SearchTextBox"
@@ -31,7 +97,16 @@
             </ToolBar>
         </DockPanel>
 
-        <TabControl x:Name="MainTabs" Margin="5">
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem DockPanel.Dock="Right">
+                <TextBlock x:Name="ClockText"/>
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock x:Name="AppAndTabText"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <TabControl x:Name="MainTabs" Margin="5" SelectionChanged="MainTabs_SelectionChanged">
             <TabItem x:Name="PosetiociTab" Header="Posjetioci"/>
             <TabItem x:Name="AutoriTab" Header="Autori"/>
             <TabItem x:Name="KnjigeTab" Header="Knjige"/>

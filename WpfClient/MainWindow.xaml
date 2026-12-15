@@ -62,6 +62,13 @@
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="About" InputGestureText="F1" Click="About_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource IconText}" Text="&#xE946;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
         </Menu>
 
         <DockPanel DockPanel.Dock="Top">

@@ -81,6 +81,13 @@ public partial class MainWindow : Window
         izdavaciWindow.ShowDialog();
     }
 
+    private void About_Click(object sender, RoutedEventArgs e)
+    {
+        AboutWindow aboutWindow = new AboutWindow();
+        aboutWindow.Owner = this;
+        aboutWindow.ShowDialog();
+    }
+
     private void Close_Click(object sender, RoutedEventArgs e)
     {
         Close();
@@ -88,6 +95,13 @@ public partial class MainWindow : Window
 
     private void Window_KeyDown(object sender, KeyEventArgs e)
     {
+        if (e.Key == Key.F1)
+        {
+            About_Click(sender, e);
+            e.Handled = true;
+            return;
+        }
+
         if (Keyboard.Modifiers != ModifierKeys.Control)
         {
             return;

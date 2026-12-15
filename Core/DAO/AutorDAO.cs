@@ -1,5 +1,6 @@
-﻿// Po uzoru na vezbe 3
+﻿// Po uzoru na vezbe 3 i vezbe 6 (CRUDExample, VehiclesDAO.cs)
 using BookFair.Core.Models;
+using BookFair.Core.Observer;
 using BookFair.Core.Storage;
 
 namespace BookFair.Core.DAO;
@@ -8,6 +9,8 @@ public class AutorDAO
 {
     private readonly Storage<Autor> _storage;
     private readonly List<Autor> _autori;
+
+    public Subject AutorSubject { get; } = new Subject();
 
     public AutorDAO()
     {
@@ -24,6 +27,7 @@ public class AutorDAO
         autor.Id = NextId();
         _autori.Add(autor);
         _storage.Save(_autori);
+        AutorSubject.NotifyObservers();
         return autor;
     }
 
@@ -45,6 +49,7 @@ public class AutorDAO
         existing.YearsOfExperience = autor.YearsOfExperience;
 
         _storage.Save(_autori);
+        AutorSubject.NotifyObservers();
         return existing;
     }
 
@@ -58,6 +63,7 @@ public class AutorDAO
 
         _autori.Remove(existing);
         _storage.Save(_autori);
+        AutorSubject.NotifyObservers();
         return existing;
     }
 

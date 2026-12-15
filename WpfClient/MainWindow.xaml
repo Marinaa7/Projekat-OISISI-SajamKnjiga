@@ -31,7 +31,16 @@
             </ToolBar>
         </DockPanel>
 
-        <TabControl x:Name="MainTabs" Margin="5">
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem DockPanel.Dock="Right">
+                <TextBlock x:Name="ClockText"/>
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock x:Name="AppAndTabText"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <TabControl x:Name="MainTabs" Margin="5" SelectionChanged="MainTabs_SelectionChanged">
             <TabItem x:Name="PosetiociTab" Header="Posjetioci"/>
             <TabItem x:Name="AutoriTab" Header="Autori"/>
             <TabItem x:Name="KnjigeTab" Header="Knjige"/>

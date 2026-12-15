@@ -17,10 +17,13 @@ public partial class App : Application
         MainWindow mainWindow;
         try
         {
+            PosetilacDAO posetilacDao = new PosetilacDAO();
+            AdresaDAO adresaDao = new AdresaDAO();
             AutorDAO autorDao = new AutorDAO();
             KnjigaDAO knjigaDao = new KnjigaDAO();
 
             mainWindow = new MainWindow(
+                new PosetilacController(posetilacDao, adresaDao),
                 new AutorController(autorDao),
                 new KnjigaController(knjigaDao));
         }

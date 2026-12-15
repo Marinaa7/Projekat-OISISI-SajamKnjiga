@@ -9,12 +9,13 @@ public partial class MainWindow : Window
 {
     private const double ScreenShare = 0.75;
 
-    public MainWindow(AutorController autorController, KnjigaController knjigaController)
+    public MainWindow(PosetilacController posetilacController, AutorController autorController, KnjigaController knjigaController)
     {
         InitializeComponent();
         Width = SystemParameters.PrimaryScreenWidth * ScreenShare;
         Height = SystemParameters.PrimaryScreenHeight * ScreenShare;
 
+        PosetiociTab.Content = new PosetiociView(posetilacController);
         AutoriTab.Content = new AutoriView(autorController);
         KnjigeTab.Content = new KnjigeView(knjigaController);
     }

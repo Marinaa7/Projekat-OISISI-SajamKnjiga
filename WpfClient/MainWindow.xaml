@@ -1,12 +1,40 @@
-﻿<Window x:Class="WpfClient.MainWindow"
+﻿<!-- Po uzoru na vezbe 4 (WPFUvod, MainWindow.xaml) i vezbe 6 (ObserverExamples, MainWindow.xaml) -->
+<Window x:Class="BookFair.WpfClient.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:WpfClient"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Sajam knjiga"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+            <ToolBar DockPanel.Dock="Right" ToolBarTray.IsLocked="True">
+                <TextBox x:Name="SearchTextBox"
+                         Width="200"
+                         VerticalContentAlignment="Center"
+                         ToolTip="Kriterijum pretrage"/>
+                <Button x:Name="SearchButton"
+                        IsEnabled="False"
+                        ToolTip="Pretraži tabelu aktivnog taba"
+                        ToolTipService.ShowOnDisabled="True">
+                    <TextBlock Style="{StaticResource IconText}" Text="&#xE721;"/>
+                </Button>
+            </ToolBar>
+            <ToolBar ToolBarTray.IsLocked="True">
+                <Button ToolTip="Dodaj novi entitet" Click="Add_Click">
+                    <TextBlock Style="{StaticResource IconText}" Text="&#xE710;"/>
+                </Button>
+                <Button ToolTip="Izmijeni označeni entitet" Click="Edit_Click">
+                    <TextBlock Style="{StaticResource IconText}" Text="&#xE70F;"/>
+                </Button>
+                <Button ToolTip="Obriši označeni entitet" Click="Delete_Click">
+                    <TextBlock Style="{StaticResource IconText}" Text="&#xE74D;"/>
+                </Button>
+            </ToolBar>
+        </DockPanel>
 
-    </Grid>
+        <TabControl x:Name="MainTabs" Margin="5">
+            <TabItem x:Name="PosetiociTab" Header="Posjetioci"/>
+            <TabItem x:Name="AutoriTab" Header="Autori"/>
+            <TabItem x:Name="KnjigeTab" Header="Knjige"/>
+        </TabControl>
+    </DockPanel>
 </Window>

@@ -22,10 +22,11 @@ public partial class App : Application
             AutorDAO autorDao = new AutorDAO();
             KnjigaDAO knjigaDao = new KnjigaDAO();
             IzdavacDAO izdavacDao = new IzdavacDAO();
+            KnjigaAutorDAO knjigaAutorDao = new KnjigaAutorDAO();
 
             mainWindow = new MainWindow(
                 new PosetilacController(posetilacDao, adresaDao),
-                new AutorController(autorDao),
+                new AutorController(autorDao, adresaDao, posetilacDao, izdavacDao, knjigaAutorDao),
                 new KnjigaController(knjigaDao),
                 new IzdavacController(izdavacDao, autorDao));
         }

@@ -1,0 +1,45 @@
+﻿using System.Windows;
+using System.Windows.Threading;
+using BookFair.Core.Controllers;
+using BookFair.Core.DAO;
+
+namespace BookFair.WpfClient;
+
+public partial class App : Application
+{
+    public const string AppName = "Sajam knjiga";
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
+
+        MainWindow mainWindow;
+        try
+        {
+            AutorDAO autorDao = new AutorDAO();
+            KnjigaDAO knjigaDao = new KnjigaDAO();
+
+            mainWindow = new MainWindow(
+                new AutorController(autorDao),
+                new KnjigaController(knjigaDao));
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Podaci nisu mogli biti učitani: " + ex.Message + Environment.NewLine +
+                            "Provjerite fajlove u folderu Data i pokrenite aplikaciju ponovo.",
+                            AppName, MessageBoxButton.OK, MessageBoxImage.Error);
+            Shutdown();
+            return;
+        }
+
+        mainWindow.Show();
+    }
+
+    private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+    {
+        MessageBox.Show("Operacija nije izvršena: " + e.Exception.Message,
+                        AppName, MessageBoxButton.OK, MessageBoxImage.Error);
+        e.Handled = true;
+    }
+}

@@ -1,5 +1,6 @@
-﻿// Po uzoru na vezbe 3
+﻿// Po uzoru na vezbe 3 i vezbe 6 (CRUDExample, VehiclesDAO.cs)
 using BookFair.Core.Models;
+using BookFair.Core.Observer;
 using BookFair.Core.Storage;
 
 namespace BookFair.Core.DAO;
@@ -8,6 +9,8 @@ public class KnjigaDAO
 {
     private readonly Storage<Knjiga> _storage;
     private readonly List<Knjiga> _knjige;
+
+    public Subject KnjigaSubject { get; } = new Subject();
 
     public KnjigaDAO()
     {
@@ -31,6 +34,7 @@ public class KnjigaDAO
         knjiga.Id = NextId();
         _knjige.Add(knjiga);
         _storage.Save(_knjige);
+        KnjigaSubject.NotifyObservers();
         return knjiga;
     }
 
@@ -50,6 +54,7 @@ public class KnjigaDAO
         existing.PublisherId = knjiga.PublisherId;
 
         _storage.Save(_knjige);
+        KnjigaSubject.NotifyObservers();
         return existing;
     }
 
@@ -63,6 +68,7 @@ public class KnjigaDAO
 
         _knjige.Remove(existing);
         _storage.Save(_knjige);
+        KnjigaSubject.NotifyObservers();
         return existing;
     }
 

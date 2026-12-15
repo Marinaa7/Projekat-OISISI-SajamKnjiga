@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="ConsoleClient/ConsoleClient.csproj" Id="b8a7c7aa-95df-48cf-87d4-9df80257c242" />
   <Project Path="Core/Core.csproj" Id="345c554b-bc48-437c-9753-76c7b204074a" />
+  <Project Path="WpfClient/WpfClient.csproj" Id="ce03c7b4-e745-4f1e-9d25-5e80c4f144cd" />
 </Solution>

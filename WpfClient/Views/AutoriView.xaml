@@ -1,0 +1,18 @@
+﻿<!-- Po uzoru na vezbe 6 (CRUDExample, MainWindow.xaml) -->
+<UserControl x:Class="BookFair.WpfClient.Views.AutoriView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DataGrid ItemsSource="{Binding Autori}"
+              SelectedItem="{Binding SelectedAutor}"
+              AutoGenerateColumns="False"
+              SelectionMode="Single"
+              IsReadOnly="True">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Ime" Binding="{Binding FirstName}" Width="*"/>
+            <DataGridTextColumn Header="Prezime" Binding="{Binding LastName}" Width="*"/>
+            <DataGridTextColumn Header="Broj lične karte" Binding="{Binding IdCardNumber}" Width="*"/>
+            <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DateOfBirth, StringFormat=dd.MM.yyyy.}" Width="*"/>
+            <DataGridTextColumn Header="E-mejl adresa" Binding="{Binding Email}" Width="2*"/>
+        </DataGrid.Columns>
+    </DataGrid>
+</UserControl>

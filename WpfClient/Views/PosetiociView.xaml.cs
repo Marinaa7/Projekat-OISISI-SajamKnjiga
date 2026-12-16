@@ -1,5 +1,6 @@
 ﻿// Po uzoru na vezbe 7 (MVCExample, MainWindow.xaml.cs)
 using System.Collections.ObjectModel;
+using System.Windows;
 using System.Windows.Controls;
 using BookFair.Core.Controllers;
 using BookFair.Core.Models;
@@ -36,6 +37,9 @@ public partial class PosetiociView : UserControl, IObserver, IEntityView
 
     public void ShowAddDialog()
     {
+        PosetilacWindow posetilacWindow = new PosetilacWindow(_posetilacController, null);
+        posetilacWindow.Owner = Window.GetWindow(this);
+        posetilacWindow.ShowDialog();
     }
 
     public void ShowEditDialog()

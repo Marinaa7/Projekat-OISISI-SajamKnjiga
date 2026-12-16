@@ -85,13 +85,13 @@
                 </Button>
             </ToolBar>
             <ToolBar ToolBarTray.IsLocked="True">
-                <Button ToolTip="Dodaj novi entitet" Click="Add_Click">
+                <Button ToolTip="Dodaj novi entitet (Ctrl+N)" Click="Add_Click">
                     <TextBlock Style="{StaticResource IconText}" Text="&#xE710;"/>
                 </Button>
-                <Button ToolTip="Izmijeni označeni entitet" Click="Edit_Click">
+                <Button ToolTip="Izmijeni označeni entitet (Ctrl+E)" Click="Edit_Click">
                     <TextBlock Style="{StaticResource IconText}" Text="&#xE70F;"/>
                 </Button>
-                <Button ToolTip="Obriši označeni entitet" Click="Delete_Click">
+                <Button ToolTip="Obriši označeni entitet (Ctrl+D)" Click="Delete_Click">
                     <TextBlock Style="{StaticResource IconText}" Text="&#xE74D;"/>
                 </Button>
             </ToolBar>

@@ -22,11 +22,14 @@ public partial class App : Application
             AutorDAO autorDao = new AutorDAO();
             KnjigaDAO knjigaDao = new KnjigaDAO();
             IzdavacDAO izdavacDao = new IzdavacDAO();
+            KnjigaAutorDAO knjigaAutorDao = new KnjigaAutorDAO();
+            KupovinaDAO kupovinaDao = new KupovinaDAO();
+            ListaZeljaDAO listaZeljaDao = new ListaZeljaDAO();
 
             mainWindow = new MainWindow(
                 new PosetilacController(posetilacDao, adresaDao),
-                new AutorController(autorDao),
-                new KnjigaController(knjigaDao),
+                new AutorController(autorDao, adresaDao, posetilacDao, izdavacDao, knjigaAutorDao),
+                new KnjigaController(knjigaDao, kupovinaDao, listaZeljaDao, knjigaAutorDao),
                 new IzdavacController(izdavacDao, autorDao));
         }
         catch (Exception ex)

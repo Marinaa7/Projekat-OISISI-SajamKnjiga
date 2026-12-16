@@ -102,11 +102,11 @@
                 <TextBlock x:Name="ClockText"/>
             </StatusBarItem>
             <StatusBarItem>
-                <TextBlock x:Name="AppAndTabText"/>
+                <TextBlock Text="{Binding ElementName=MainTabs, Path=SelectedItem.Header, StringFormat='Sajam knjiga - {0}'}"/>
             </StatusBarItem>
         </StatusBar>
 
-        <TabControl x:Name="MainTabs" Margin="5" SelectionChanged="MainTabs_SelectionChanged">
+        <TabControl x:Name="MainTabs" Margin="5">
             <TabItem x:Name="PosetiociTab" Header="Posjetioci"/>
             <TabItem x:Name="AutoriTab" Header="Autori"/>
             <TabItem x:Name="KnjigeTab" Header="Knjige"/>

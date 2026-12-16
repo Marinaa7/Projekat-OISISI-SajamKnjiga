@@ -27,7 +27,7 @@ public partial class App : Application
             ListaZeljaDAO listaZeljaDao = new ListaZeljaDAO();
 
             mainWindow = new MainWindow(
-                new PosetilacController(posetilacDao, adresaDao),
+                new PosetilacController(posetilacDao, adresaDao, autorDao, kupovinaDao, listaZeljaDao),
                 new AutorController(autorDao, adresaDao, posetilacDao, izdavacDao, knjigaAutorDao),
                 new KnjigaController(knjigaDao, kupovinaDao, listaZeljaDao, knjigaAutorDao),
                 new IzdavacController(izdavacDao, autorDao));

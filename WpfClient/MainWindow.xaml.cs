@@ -1,6 +1,5 @@
 ﻿// Po uzoru na vezbe 4 (WPFUvod, MainWindow.xaml.cs)
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using BookFair.Core.Controllers;
@@ -33,7 +32,6 @@ public partial class MainWindow : Window
         _clockTimer.Start();
 
         UpdateClock();
-        UpdateTabName();
     }
 
     private IEntityView? ActiveView => MainTabs.SelectedContent as IEntityView;
@@ -143,14 +141,6 @@ public partial class MainWindow : Window
         e.Handled = true;
     }
 
-    private void MainTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (e.OriginalSource == MainTabs)
-        {
-            UpdateTabName();
-        }
-    }
-
     private void ClockTimer_Tick(object? sender, EventArgs e)
     {
         UpdateClock();
@@ -159,11 +149,5 @@ public partial class MainWindow : Window
     private void UpdateClock()
     {
         ClockText.Text = DateTime.Now.ToString(ClockFormat);
-    }
-
-    private void UpdateTabName()
-    {
-        string tabName = MainTabs.SelectedItem is TabItem tab ? tab.Header.ToString() ?? string.Empty : string.Empty;
-        AppAndTabText.Text = $"{App.AppName} - {tabName}";
     }
 }

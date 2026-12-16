@@ -57,6 +57,24 @@ public partial class AutoriView : UserControl, IObserver, IEntityView
 
     public void DeleteSelected()
     {
+        Autor? autor = FindSelectedAutor();
+        if (autor == null)
+        {
+            return;
+        }
+
+        string? blockReason = _autorController.GetDeleteBlockReason(autor.Id);
+        if (blockReason != null)
+        {
+            MessageBox.Show(blockReason, "Brisanje autora", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        if (ConfirmWindow.Ask(Window.GetWindow(this), "Brisanje autora",
+                              $"Da li ste sigurni da želite da obrišete autora {autor.FirstName} {autor.LastName}?"))
+        {
+            _autorController.Delete(autor.Id);
+        }
     }
 
     private Autor? FindSelectedAutor()

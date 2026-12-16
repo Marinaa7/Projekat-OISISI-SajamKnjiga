@@ -57,6 +57,24 @@ public partial class PosetiociView : UserControl, IObserver, IEntityView
 
     public void DeleteSelected()
     {
+        Posetilac? posetilac = FindSelectedPosetilac();
+        if (posetilac == null)
+        {
+            return;
+        }
+
+        int purchaseCount = _posetilacController.CountPurchases(posetilac.Id);
+        int wishlistCount = _posetilacController.CountWishlist(posetilac.Id);
+        string fullName = $"{posetilac.FirstName} {posetilac.LastName}";
+        string question = purchaseCount == 0 && wishlistCount == 0
+            ? $"Da li ste sigurni da želite da obrišete posjetioca {fullName}?"
+            : $"Posjetilac {fullName} ima kupovina: {purchaseCount} i knjiga na listi želja: {wishlistCount}. " +
+              "Kupovine i lista želja biće obrisane zajedno sa posjetiocem. Da li ste sigurni da želite da ga obrišete?";
+
+        if (ConfirmWindow.Ask(Window.GetWindow(this), "Brisanje posjetioca", question))
+        {
+            _posetilacController.Delete(posetilac.Id);
+        }
     }
 
     private Posetilac? FindSelectedPosetilac()

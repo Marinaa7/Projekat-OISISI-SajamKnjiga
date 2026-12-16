@@ -65,6 +65,7 @@ public class PosetilacDAO
             return null;
         }
 
+        oldPosetilac.CardNumber = posetilac.CardNumber;
         oldPosetilac.FirstName = posetilac.FirstName;
         oldPosetilac.LastName = posetilac.LastName;
         oldPosetilac.DateOfBirth = posetilac.DateOfBirth;

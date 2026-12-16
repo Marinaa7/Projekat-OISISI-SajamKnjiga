@@ -44,9 +44,29 @@ public partial class PosetiociView : UserControl, IObserver, IEntityView
 
     public void ShowEditDialog()
     {
+        Posetilac? posetilac = FindSelectedPosetilac();
+        if (posetilac == null)
+        {
+            return;
+        }
+
+        PosetilacWindow posetilacWindow = new PosetilacWindow(_posetilacController, posetilac);
+        posetilacWindow.Owner = Window.GetWindow(this);
+        posetilacWindow.ShowDialog();
     }
 
     public void DeleteSelected()
     {
+    }
+
+    private Posetilac? FindSelectedPosetilac()
+    {
+        if (SelectedPosetilac == null)
+        {
+            MessageBox.Show("Prvo izaberite posjetioca u tabeli.", App.AppName, MessageBoxButton.OK, MessageBoxImage.Information);
+            return null;
+        }
+
+        return _posetilacController.GetById(SelectedPosetilac.Id);
     }
 }

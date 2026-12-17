@@ -1,0 +1,65 @@
+﻿<!-- Po uzoru na vezbe 5 (CRUDExample, View/AddVehicle.xaml) -->
+<Window x:Class="BookFair.WpfClient.Views.KnjigaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodavanje knjige"
+        Width="480"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Language="sr-Latn-RS">
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" Content="ISBN *"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Margin="0,3"
+                 Text="{Binding Knjiga.Isbn, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="Naziv *"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,3"
+                 Text="{Binding Knjiga.Title, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+        <Label Grid.Row="2" Grid.Column="0" Content="Žanr *"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Margin="0,3"
+                 Text="{Binding Knjiga.Genre, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+        <Label Grid.Row="3" Grid.Column="0" Content="Godina izdanja *"/>
+        <TextBox Grid.Row="3" Grid.Column="1" Margin="0,3"
+                 Text="{Binding Knjiga.PublicationYearText, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+        <Label Grid.Row="4" Grid.Column="0" Content="Cijena *"/>
+        <TextBox Grid.Row="4" Grid.Column="1" Margin="0,3"
+                 Text="{Binding Knjiga.PriceText, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+        <Label Grid.Row="5" Grid.Column="0" Content="Broj strana *"/>
+        <TextBox Grid.Row="5" Grid.Column="1" Margin="0,3"
+                 Text="{Binding Knjiga.PageCountText, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+        <Label Grid.Row="6" Grid.Column="0" Content="Izdavač *"/>
+        <ComboBox Grid.Row="6" Grid.Column="1" Margin="0,3"
+                  ItemsSource="{Binding Izdavaci}"
+                  DisplayMemberPath="Name"
+                  SelectedValuePath="Id"
+                  SelectedValue="{Binding Knjiga.PublisherId, ValidatesOnDataErrors=True}"/>
+
+        <StackPanel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Odustani" Width="90" Margin="0,0,10,0" IsCancel="True"/>
+            <Button Content="Potvrdi" Width="90" IsDefault="True"
+                    IsEnabled="{Binding Knjiga.IsValid}" Click="Confirm_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

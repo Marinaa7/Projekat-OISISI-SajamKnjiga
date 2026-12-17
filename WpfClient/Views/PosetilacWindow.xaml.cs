@@ -24,8 +24,19 @@ public partial class PosetilacWindow : Window
             : new PosetilacDTO(posetilac, posetilacController.GetAddress(posetilac.AddressId));
         Posetilac.IsCardNumberTaken = cardNumber => _posetilacController.IsCardNumberTaken(cardNumber, Posetilac.Id);
 
+        if (_isNew)
+        {
+            InformacijeTab.Content = null;
+            Content = InformacijeForm;
+        }
+
         Title = _isNew ? "Dodavanje posjetioca" : "Izmjena posjetioca";
         DataContext = this;
+    }
+
+    private void Window_ContentRendered(object? sender, EventArgs e)
+    {
+        SizeToContent = SizeToContent.Manual;
     }
 
     private void Confirm_Click(object sender, RoutedEventArgs e)

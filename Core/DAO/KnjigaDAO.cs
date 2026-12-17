@@ -46,6 +46,7 @@ public class KnjigaDAO
             return null;
         }
 
+        existing.Isbn = knjiga.Isbn;
         existing.Title = knjiga.Title;
         existing.Genre = knjiga.Genre;
         existing.PublicationYear = knjiga.PublicationYear;

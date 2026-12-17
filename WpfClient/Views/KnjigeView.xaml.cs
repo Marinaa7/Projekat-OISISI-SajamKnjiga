@@ -37,10 +37,29 @@ public partial class KnjigeView : UserControl, IObserver, IEntityView
 
     public void ShowAddDialog()
     {
+        if (_knjigaController.GetPublishers().Count == 0)
+        {
+            MessageBox.Show("U sistemu nema izdavača, pa nije moguće dodati knjigu.", App.AppName,
+                            MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        KnjigaWindow knjigaWindow = new KnjigaWindow(_knjigaController, null);
+        knjigaWindow.Owner = Window.GetWindow(this);
+        knjigaWindow.ShowDialog();
     }
 
     public void ShowEditDialog()
     {
+        Knjiga? knjiga = FindSelectedKnjiga();
+        if (knjiga == null)
+        {
+            return;
+        }
+
+        KnjigaWindow knjigaWindow = new KnjigaWindow(_knjigaController, knjiga);
+        knjigaWindow.Owner = Window.GetWindow(this);
+        knjigaWindow.ShowDialog();
     }
 
     public void DeleteSelected()

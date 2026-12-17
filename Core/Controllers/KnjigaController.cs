@@ -11,19 +11,30 @@ public class KnjigaController
     private readonly KupovinaDAO _kupovinaDao;
     private readonly ListaZeljaDAO _listaZeljaDao;
     private readonly KnjigaAutorDAO _knjigaAutorDao;
+    private readonly IzdavacDAO _izdavacDao;
 
     public KnjigaController(KnjigaDAO knjigaDao, KupovinaDAO kupovinaDao, ListaZeljaDAO listaZeljaDao,
-                            KnjigaAutorDAO knjigaAutorDao)
+                            KnjigaAutorDAO knjigaAutorDao, IzdavacDAO izdavacDao)
     {
         _knjigaDao = knjigaDao;
         _kupovinaDao = kupovinaDao;
         _listaZeljaDao = listaZeljaDao;
         _knjigaAutorDao = knjigaAutorDao;
+        _izdavacDao = izdavacDao;
     }
 
     public List<Knjiga> GetAll() => _knjigaDao.GetAll();
 
     public Knjiga? GetById(int bookId) => _knjigaDao.GetById(bookId);
+
+    public List<Izdavac> GetPublishers() => _izdavacDao.GetAll();
+
+    public bool IsIsbnTaken(string isbn, int exceptBookId) =>
+        _knjigaDao.GetAll().Exists(k => k.Isbn == isbn && k.Id != exceptBookId);
+
+    public void Add(Knjiga knjiga) => _knjigaDao.Add(knjiga);
+
+    public void Update(Knjiga knjiga) => _knjigaDao.Update(knjiga);
 
     public string? GetDeleteBlockReason(int bookId)
     {

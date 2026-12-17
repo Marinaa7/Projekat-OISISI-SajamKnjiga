@@ -51,6 +51,15 @@ public partial class KnjigeView : UserControl, IObserver, IEntityView
 
     public void ShowEditDialog()
     {
+        Knjiga? knjiga = FindSelectedKnjiga();
+        if (knjiga == null)
+        {
+            return;
+        }
+
+        KnjigaWindow knjigaWindow = new KnjigaWindow(_knjigaController, knjiga);
+        knjigaWindow.Owner = Window.GetWindow(this);
+        knjigaWindow.ShowDialog();
     }
 
     public void DeleteSelected()

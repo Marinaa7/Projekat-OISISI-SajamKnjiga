@@ -29,7 +29,7 @@ public partial class App : Application
             mainWindow = new MainWindow(
                 new PosetilacController(posetilacDao, adresaDao, autorDao, kupovinaDao, listaZeljaDao),
                 new AutorController(autorDao, adresaDao, posetilacDao, izdavacDao, knjigaAutorDao),
-                new KnjigaController(knjigaDao, kupovinaDao, listaZeljaDao, knjigaAutorDao),
+                new KnjigaController(knjigaDao, kupovinaDao, listaZeljaDao, knjigaAutorDao, izdavacDao),
                 new IzdavacController(izdavacDao, autorDao));
         }
         catch (Exception ex)
